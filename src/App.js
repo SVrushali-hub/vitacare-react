@@ -130,6 +130,7 @@ function App() {
     return patients.find((p) => p.id === patientId);
   }
 
+  
   function getFeverFreeDays(patientId) {
     const patientRecords = records
       .filter((r) => r.patientId === patientId)
@@ -139,31 +140,6 @@ function App() {
     let expectedDate = new Date(`${today()}T12:00:00`);
 
     for (const record of patientRecords) {
-      
-function getFeverFreeDays(patientId) {
-  const patientRecords = records
-    .filter((r) => r.patientId === patientId)
-    .sort((a, b) => b.date.localeCompare(a.date));
-
-  let streak = 0;
-  let expectedDate = new Date(`${today()}T12:00:00`);
-
-  for (const record of patientRecords) {
-    if (
-      record.date !== expectedDate.toISOString().slice(0, 10) ||
-      record.temperature >= 37.5
-    ) {
-      break;
-    }
-
-    streak++;
-    expectedDate.setDate(expectedDate.getDate() - 1);
-  }
-
-  return streak;
-}
-
-
       if (
         record.date !== expectedDate.toISOString().slice(0, 10) ||
         record.temperature >= 37.5
@@ -177,6 +153,7 @@ function getFeverFreeDays(patientId) {
 
     return streak;
   }
+
 
   function reviewRecord(recordId) {
     if (!doctorNote.trim()) {
