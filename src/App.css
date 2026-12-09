@@ -1,38 +1,214 @@
-.App {
-  text-align: center;
+
+* {
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fa;
+  color: #243447;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.app {
+  max-width: 1250px;
+  margin: auto;
+  padding: 25px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.header {
+  background: #17475a;
+  color: white;
+  padding: 22px 28px;
+  border-radius: 12px;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+.header h1 {
+  margin: 0;
+  color: #6ce0ce;
+}
+
+.header p {
+  margin-bottom: 0;
+  color: #d0e4e9;
+}
+
+.role-label {
+  background: #286477;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.summary-card,
+.panel {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(30, 50, 70, 0.05);
+}
+
+.summary-card span,
+.muted {
+  color: #718096;
+  font-size: 13px;
+}
+
+.summary-card h2 {
+  margin-bottom: 0;
+  color: #167f7a;
+}
+
+.navigation {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.navigation button {
+  border: 0;
+  background: white;
+  color: #405365;
+  padding: 13px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.navigation button.selected {
+  background: #167f7a;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.content h2 {
+  margin-bottom: 5px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 650px;
+  margin: 20px 0;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d9e1e8;
+  border-radius: 7px;
+  font: inherit;
+  background: white;
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 11px 15px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.primary-button {
+  background: #167f7a;
+  color: white;
+}
+
+.secondary-button {
+  background: #e7efff;
+  color: #315b9b;
+}
+
+.record-row,
+.patient-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.record-row:last-child,
+.patient-row:last-child {
+  border-bottom: 0;
+}
+
+.record-row p,
+.patient-row p {
+  margin: 5px 0;
+}
+
+.status {
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.green {
+  background: #e2f6eb;
+  color: #23784b;
+}
+
+.orange {
+  background: #fff0d8;
+  color: #9a6313;
+}
+
+.review-card {
+  padding: 18px 0;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.review-card label {
+  display: block;
+  margin: 15px 0 7px;
+}
+
+.review-card button {
+  margin-top: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 750px) {
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
   }
-  to {
-    transform: rotate(360deg);
+
+  .header {
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+
+  .record-row,
+  .patient-row {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
